@@ -1,0 +1,1 @@
+{ "full": false, "note": "Set to true after running tools/fetch_full_engine.py (adds the ~94 MB full-strength NNUE builds)." }

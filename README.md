@@ -4,7 +4,22 @@ A single-player pixel-art chess game. You sit across the table from **Bishop**, 
 
 Everything runs locally in your browser: no backend, no accounts, no analytics, no remote fonts or images.
 
-## Run it
+## Play online
+
+**https://delta030737-pixel.github.io/bishop-chess/** — free, no login, one URL for PC, Mac, Linux, phones and tablets.
+The layout adapts automatically: *wide* (desktop, laptop, tablet landscape), *tall* (phones and tablets in portrait) and *compact* (phones held sideways).
+You can add it to your home screen (iOS: Share → Add to Home Screen; Android/Chrome: Install app); after the first visit it also works offline.
+
+Each player's progress is saved only in their own browser (`localStorage`). To move it to another device, use **Settings → Save data → Export file / Copy save code**, then **Import…** on the other device. There is no automatic cloud sync.
+
+## Hosting & updates
+
+- **Platform:** GitHub Pages. The `main` branch holds the source; the `gh-pages` branch holds the built site that Pages serves.
+- **Engine online:** GitHub Pages doesn't send cross-origin-isolation headers, so the site uses the single-threaded Stockfish 19 lite build. It's still full strength (Skill Level 20) and runs entirely in each visitor's browser.
+- **To publish a change:** edit the files, commit to `main`, then run `bash tools/deploy_gh_pages.sh`. The script builds `dist/` (dev tools removed, fresh service-worker version), pushes it to `gh-pages`, and the site updates in about a minute. Returning visitors pick up the new version on their next visit or two (the service worker refreshes in the background).
+- **Check a deploy:** GitHub → repo → *Settings → Pages*, or the *Deployments* list on the repo page.
+
+## Run it locally
 
 Browsers don't allow Web Workers or ES modules from `file://`, so serve the folder with any static server.
 

@@ -90,7 +90,7 @@ img.px { image-rendering: pixelated; }
 .layout-compact .col-center { display: flex; align-items: center; justify-content: center; }
 .layout-compact .tray { display: none; }
 .layout-compact .col-right { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: 0; }
-.layout-compact .rel-quote, .layout-compact .engine-sub { display: none; }
+.layout-compact .rel-quote, .layout-compact .engine-sub, .layout-tall .engine-sub { display: none; }
 .layout-compact .controls { gap: 8px; }
 .layout-compact .controls .btn { height: 44px; padding: 0 10px; font-size: 15px; }
 .layout-compact .char-status { font-size: 9px; }

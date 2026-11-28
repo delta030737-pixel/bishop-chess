@@ -1,0 +1,343 @@
+// English strings for Bishop. Add a language by copying this file (e.g. ja.js) and
+// translating values; keys and {placeholders} must stay the same.
+//
+// lines[key][stage] = [variants]. If a stage has no entry, the nearest LOWER stage is used.
+// Placeholders: {piece} {term} (affectionate address) {spouse} (husband / wife / love)
+//               {days} {games} {wins}
+
+export default {
+  name: 'Bishop',
+
+  stages: {
+    1: { name: 'Strangers', status: 'Acquaintances', desc: 'She sees you as just another opponent across the board.', quote: 'You\'re my opponent today. Nothing more.' },
+    2: { name: 'Friends', status: 'Friends', desc: 'She remembers your games — and secretly looks forward to the next one.', quote: 'I suppose... I don\'t mind playing with you.' },
+    3: { name: 'Someone Special', status: 'Someone Special', desc: 'She is falling for you, and doing a terrible job of hiding it.', quote: 'You\'re becoming someone rather important to me...' },
+    4: { name: 'Lovers', status: 'Lovers', desc: 'She has confessed her love. She still plays to win.', quote: 'Win or lose, I always enjoy being with you.' },
+    5: { name: 'Married', status: 'Married', desc: 'Two players, one board, a lifetime of games together.', quote: 'Even after a thousand games, I\'ll still choose you.' },
+  },
+
+  terms: { 4: ['darling', 'sweetheart', 'dear'], 5: ['my love', 'darling', 'dear'] },
+  spouse: { husband: 'husband', wife: 'wife', neutral: 'love' },
+
+  rewards: {
+    win: 'Victory', winOdds: 'Victory at odds', draw: 'Draw', loss: 'Time together', brilliant: 'Brilliant move bonus',
+    comeback: 'Comeback bonus', longGame: 'A long, hard-fought game', takebacks: 'Take-backs used',
+    tooShort: 'Too short to count (fewer than 10 moves)', practice: 'Practice position — not counted',
+  },
+
+  memories: {
+    'first-meeting': { title: 'First meeting', text: '"You\'re my opponent today? Very well. Let us begin."' },
+    'first-win': { title: 'First victory over Bishop', text: '"Hmph... You were rather lucky. That\'s all." (She was not fine.)' },
+    'first-draw': { title: 'A first draw', text: 'Neither of you yielded. She pretended not to be impressed.' },
+    'brilliant-win': { title: 'A brilliant victory', text: 'You won with a move she still thinks about.' },
+    'comeback-win': { title: 'The great comeback', text: 'She had you beaten — until she didn\'t.' },
+    'ten-games': { title: 'Ten games together', text: 'She keeps count. Of course she keeps count.' },
+    'fifty-games': { title: 'Fifty games together', text: 'Fifty evenings at the same small table.' },
+    'stage-2': { title: 'A friendly rivalry', text: '"So I\'ll allow you to call me your friend."' },
+    'stage-3': { title: 'Something different', text: '"I think... you\'ve become special to me."' },
+    'stage-4': { title: 'The confession', text: '"I love you. Not as an opponent. Not as a friend."' },
+    'stage-5': { title: 'Eternal vows', text: '"Checkmate, my love. You\'re mine now. And I\'m yours."' },
+  },
+
+  lines: {
+    intro: {
+      1: ['...Oh. You\'re my opponent today? Very well. Let us begin.', 'Another challenger. Please, sit. Try not to waste my evening.'],
+      2: ['Oh, it\'s you again. I suppose I don\'t mind another game.', 'You came back. ...Not that I was waiting.'],
+      3: ['Y-you\'re here... I mean, of course you are. We arranged to play today, didn\'t we?', 'Ah— you\'re early. Good. I mean, fine. Sit down.'],
+      4: ['{Term}, you\'re finally here. I\'ve been waiting for you.', 'There you are. I kept your seat warm. ...Don\'t laugh.'],
+      5: ['Welcome home, {term}. Shall we have another game together?', 'There you are. Tea is ready, and so is the board.'],
+    },
+    firstMeeting: { 1: ['You\'re my opponent today? Very well. Let us begin.'] },
+    start: {
+      1: ['Let us begin.', 'Your move. I trust you know how the pieces move.', 'Proceed.'],
+      2: ['Go on, then. Show me what you\'ve learned.', 'The board is ready. So am I.'],
+      3: ['Shall we? ...I\'ve been looking forward to this. The chess, I mean.', 'Your move. And please stop smiling like that.'],
+      4: ['Your move, {term}. I won\'t go easy on you.', 'Let\'s play. Loser pours the tea.'],
+      5: ['Your move, {term}. Same as always.', 'Another game, my {spouse}? I never tire of this.'],
+    },
+    startBlack: {
+      1: ['I will take white. Do try to keep up.', 'I shall open, then.'],
+      2: ['My turn to open. Watch closely.', 'White suits me tonight. Ready?'],
+      3: ['I\'ll begin. ...Don\'t stare at me, stare at the board.'],
+      4: ['Ladies first, {term}.', 'Allow me to open. You can admire me while I think.'],
+      5: ['I\'ll open, {term}. You know my favourite first move by now.'],
+    },
+    startAfterWin: {
+      2: ['You beat me last time. I haven\'t forgotten. Not even slightly.'],
+      3: ['Last time you won... I replayed that game three times. I-it was for study purposes!'],
+      4: ['You won last time, {term}. Tonight I\'m taking my revenge. Lovingly.'],
+      5: ['You won our last game. I\'m still proud of you. I\'m also going to win this one.'],
+    },
+    startAfterLoss: {
+      2: ['Ready for a rematch? Don\'t worry, I\'ll be gentle. Somewhat.'],
+      3: ['About last time... you played well. I wanted you to know that.'],
+      4: ['Don\'t sulk about last game, {term}. Come here and lose to me again.'],
+      5: ['Last game was mine. But I\'d happily play a thousand more with you.'],
+    },
+    rematch: {
+      1: ['Again? ...Very well.', 'A rematch. You are persistent, I\'ll grant you that.'],
+      2: ['Another round? Good. I wasn\'t done yet either.'],
+      3: ['One more? ...I was hoping you\'d say that.'],
+      4: ['Just one more game, {term}. I\'m not ready to let you go yet.'],
+      5: ['Another? Of course. We have all evening. We have all our lives.'],
+    },
+    welcomeBack: {
+      2: ['You were gone a while. ...I noticed. Barely.'],
+      3: ['You didn\'t come yesterday. I set up the board anyway. F-force of habit!'],
+      4: ['I missed you, {term}. There, I said it first. Don\'t gloat.'],
+      5: ['Welcome back, {term}. The house is too quiet without you.'],
+    },
+    chat: {
+      2: ['Do you play anyone else? ...Just curious.', 'The head maid says I smile more on days you visit. Ridiculous woman.', 'I polished the pieces today. Not for you. They were dusty.'],
+      3: ['Do you play chess with other people? ...Other charming people? N-never mind. Forget I asked.', 'I baked something earlier. It\'s in the kitchen. If you want it. Only if you want it.', 'I noticed you\'ve been tired lately. Are you eating properly? I-I\'m just asking!'],
+      4: ['I told the other maids about us. Their screaming was very undignified.', 'Hold my hand for a moment before we start? ...For luck. Mine, obviously.', 'If anyone else asks you for a game, tell them you\'re spoken for.'],
+      5: ['I found the scoresheet from our very first game. I\'ve kept it in a frame.', 'Shall we take a walk in the garden after this? Like we used to.', 'Some days I still can\'t believe you married me. Then you open with the Bongcloud and I briefly reconsider.'],
+    },
+    reminisce: {
+      5: ['Do you remember how cold I was the first time? "Very well. Let us begin." Honestly.', 'We\'ve played {games} games now. I remember every one. Especially the ones you won.', 'The first time you beat me, I told you it was luck. It wasn\'t. I just couldn\'t admit it.'],
+    },
+    anniversary: {
+      5: ['It\'s been {days} days since our wedding. I counted. Of course I counted.', 'Happy anniversary, my {spouse}. I set out the good tea set.'],
+    },
+    impatient: {
+      1: ['Are you planning to move today, or should I prepare some tea?', 'I do have other duties, you know.'],
+      2: ['Still thinking? Take your time... but not too much.', 'Hello? The board misses you.'],
+      3: ['Are you tired? We could take a break together... N-not because I\'m worried or anything!', 'You\'re thinking so hard. It\'s... kind of cute. Ugh, forget that.'],
+      4: ['Sweetheart? Are you thinking about chess, or have you simply forgotten that I\'m sitting here?', 'If you take any longer, I\'m going to start staring at you instead of the board.'],
+      5: ['Take your time, dear. I have all the time in the world for you.', 'No rush, my love. I like watching you think.'],
+    },
+    wake: {
+      1: ['I was not asleep.', 'I was merely resting my eyes.'],
+      2: ['Hm? Oh— I wasn\'t sleeping! You took forever.'],
+      3: ['Ah! D-did I say anything in my sleep? Nothing about you, right?'],
+      4: ['Mm... I dreamt you were here. Oh, you are.'],
+      5: ['Mm... there you are, {term}. I dozed off waiting for you.'],
+    },
+    thinking: {
+      1: ['Hm.', 'Let me see...', 'One moment.'],
+      3: ['Let me think... and stop looking at me, it\'s distracting.'],
+      4: ['Hmm... you\'re making this hard, {term}.'],
+      5: ['Let me see, dear...'],
+    },
+    inaccuracy: {
+      1: ['Hm.', 'A curious choice.'],
+      2: ['Hmm? Are you sure about that?'],
+      3: ['Th-that\'s fine. I\'m sure you have a plan.'],
+      4: ['Oh, {term}... that wasn\'t your best.'],
+      5: ['Hmm. I\'ll pretend I didn\'t see that, dear.'],
+    },
+    mistake: {
+      1: ['Interesting... Is that really your intention?', 'Are you certain about that?'],
+      2: ['Oh? You might regret that one.', 'That was a mistake. I\'m telling you because I\'m nice.'],
+      3: ['A-are you sure? You can still... no, never mind. I\'m not helping you.'],
+      4: ['{Term}... I\'m going to punish that. Lovingly, but thoroughly.'],
+      5: ['Oh, my love. I adore you, but I\'m taking advantage of that.'],
+    },
+    blunder: {
+      1: ['How generous of you.', 'Was that... on purpose?', 'Thank you for the gift.'],
+      2: ['Hah! Did you just give me that? Really?', 'Oh dear. Oh dear, oh dear.'],
+      3: ['Oh no... I mean— oh good. For me. Good for me.', 'I\'m going to take that. I feel a little bad about it. Only a little.'],
+      4: ['{Term}, that\'s a blunder. I love you, but I\'m taking it.', 'Was that a present? You shouldn\'t have. Really, you shouldn\'t have.'],
+      5: ['A gift for your wife? How thoughtful, dear.', 'My love... that piece is mine now. Sorry. Not sorry.'],
+    },
+    brilliant: {
+      1: ['Oh? That\'s a surprisingly good move.', 'Oh... I didn\'t expect that.', '...Clever.'],
+      2: ['W-wait! When did you become so good?', 'Hey! That was... rather good. Hmph.'],
+      3: ['W-wow... You\'re amazing. I mean... I already knew that!', 'That\'s incredible... I think I\'m starting to admire you a little too much.'],
+      4: ['That\'s why I fell in love with you. You\'re wonderful.', 'That\'s my sweetheart. I knew you could do it!'],
+      5: ['Every day, you give me another reason to fall in love with you.', 'My wonderful {spouse}. You never stop impressing me.'],
+    },
+    great: {
+      1: ['Oh? At least you know how to play.', 'Not bad.'],
+      2: ['Ooh. Good move. Don\'t let it get to your head.'],
+      3: ['Th-that was good. You\'re good. I\'m saying it once.'],
+      4: ['Look at you, {term}. Show-off.'],
+      5: ['Lovely move, my love.'],
+    },
+    aiCapture: {
+      1: ['I believe I\'ll take this.', 'Mine now.'],
+      2: ['Thank you very much.', 'This one is coming with me.'],
+      3: ['S-sorry! ...No, I\'m not sorry. It\'s chess.'],
+      4: ['Mine, {term}. Just like you.'],
+      5: ['I\'ll take that, dear. You don\'t mind, do you?'],
+    },
+    aiCaptureBig: {
+      1: ['I believe I\'ll take your {piece}.', 'Your {piece}, please. Thank you.'],
+      2: ['Your {piece} is mine. Don\'t pout.'],
+      3: ['I\'m taking your {piece}... please don\'t look at me like that.'],
+      4: ['Your {piece}, {term}. I\'ll keep it safe for you.'],
+      5: ['Your {piece} joins my collection, my love.'],
+    },
+    aiCheck: {
+      1: ['Check.', 'Check. Mind your king.'],
+      2: ['Check! Your king looks rather lonely.'],
+      3: ['Check. ...Your king and I would like your attention.'],
+      4: ['Check, {term}. Eyes on me.'],
+      5: ['Check, dear. Some things never change.'],
+    },
+    aiChecked: {
+      1: ['...!', 'Hmph. A minor inconvenience.'],
+      2: ['Hey! Rude.', 'Check? ...Fine.'],
+      3: ['Ah— don\'t corner me like that! On the board, I mean!'],
+      4: ['Oh? Coming after me, {term}?'],
+      5: ['Check? How bold of you, my love.'],
+    },
+    playerCaptureBig: {
+      1: ['...I was going to use that {piece}.', 'Hmph. My {piece}...'],
+      2: ['My {piece}! You\'ll pay for that.'],
+      3: ['That was my favourite {piece}... You\'re lucky I like you. A little.'],
+      4: ['You took my {piece}? Then you owe me a kiss. Those are the rules.'],
+      5: ['My {piece}... I\'ll forgive you. I always do.'],
+    },
+    aiCastle: { 1: ['Allow me to tidy up.', 'My king prefers a quiet corner.'], 4: ['My king is safe. Unlike your heart, {term}.'] },
+    playerPromote: { 1: ['A new {piece}? How ambitious.'], 3: ['A {piece}? ...Show-off.'], 5: ['A new {piece}! Well done, dear.'] },
+    aiPromote: { 1: ['And now... a {piece}. How lovely.'], 4: ['A new {piece} for me. Jealous, {term}?'] },
+    aiWins: {
+      1: ['Was that your best? I expected a little more.', 'Checkmate. Thank you for the game.'],
+      2: ['See? You still have much to learn from me.', 'Checkmate! ...That was fun, though.'],
+      3: ['Don\'t worry. I\'ll teach you until you can defeat me. I want to keep playing with you.', 'I won... but you made me work for it. I liked that.'],
+      4: ['Victory! Now, as your reward... perhaps you could spend some more time with me?', 'Checkmate, {term}. Now come here and let me console you.'],
+      5: ['Checkmate, darling. I hope you don\'t mind losing to your wife.', 'Checkmate, my love. I\'ll make your favourite tea as a consolation.'],
+    },
+    playerWins: {
+      1: ['Hmph... You were rather lucky. That\'s all.', '...I would appreciate a rematch.'],
+      2: ['You\'re getting better... Don\'t let it get to your head!', 'I... lost? ...Fine. Well played. Now again.'],
+      3: ['You\'re amazing... Ah! I-I didn\'t mean anything special by that!', 'You beat me... why am I smiling? This is your fault.'],
+      4: ['That\'s my wonderful opponent... I suppose I\'ll have to work harder to beat you.', 'You won, {term}. I\'m proud of you. And slightly annoyed. Mostly proud.'],
+      5: ['Congratulations, my love. I\'m so proud of you.', 'You beat me again. I married well.'],
+    },
+    resigned: {
+      1: ['Already? ...Very well. I accept.', 'A wise decision, perhaps.'],
+      2: ['Giving up? Hmph. Next time, fight until the end.'],
+      3: ['You\'re giving up? ...Then let\'s play another. I\'m not done spending time with you.'],
+      4: ['Surrendering to me, {term}? I\'ll accept. Gladly.'],
+      5: ['You resign? Then come sit with me instead, dear.'],
+    },
+    stalemate: {
+      1: ['Stalemate... You slipped away. This time.'],
+      3: ['Stalemate? You escaped... I\'m not even upset. That\'s worrying.'],
+      5: ['Stalemate. A tie, my love. We\'re a good match, you and I.'],
+    },
+    draw: {
+      1: ['A draw... how unsatisfying.', 'Neither of us yields, it seems.'],
+      2: ['A draw? Hmph. We\'re evenly matched, I suppose.'],
+      3: ['A draw... it feels like we\'re perfectly matched. I-in chess!'],
+      4: ['A draw. Neither of us wins... or both of us do, {term}.'],
+      5: ['A draw, my love. Some things are better shared.'],
+    },
+    repetition: { 1: ['We keep repeating ourselves. A draw, then.'], 4: ['Going around in circles with me, {term}? A draw it is.'] },
+    undo: {
+      1: ['Changing your mind? ...Fine. Just this once.', 'A take-back? How unsporting... I shall allow it.'],
+      2: ['Take it back? ...Fine. You owe me.'],
+      3: ['You want to undo it? ...Okay. Only because it\'s you.'],
+      4: ['A take-back, {term}? For you, I\'ll allow it.'],
+      5: ['Go on, take it back, dear. I won\'t tell anyone.'],
+    },
+    undoMany: { 1: ['Again? You do know I remember everything, yes?'], 4: ['Another take-back? You\'re lucky you\'re cute, {term}.'] },
+    lossStreak: {
+      2: ['Don\'t look so disappointed. We can play again, can\'t we?'],
+      3: ['You\'ve lost a few in a row... I-I don\'t mind teaching you. As long as you keep coming.'],
+      4: ['Losing streak, {term}? Come here. You\'ll beat me soon. I believe in you.'],
+      5: ['Don\'t be discouraged, my love. I\'d rather lose a hundred times with you than win alone.'],
+    },
+    winStreak: {
+      2: ['You\'ve won several in a row... Who taught you that? Not me. Definitely not me.'],
+      3: ['Another win... you\'re becoming very hard to ignore. In every way.'],
+      4: ['You keep beating me, {term}. I think I like it more than I should.'],
+      5: ['My {spouse}, the champion. I\'m going to start bragging to the other maids.'],
+    },
+    afterMatch: {
+      1: ['That will do for today.'],
+      2: ['That was... fun. Come back tomorrow. If you want.'],
+      3: ['I always feel lonely when our games end. Is that strange?', 'I\'ve been thinking... I actually look forward to our matches more than I should.'],
+      4: ['Win or lose, I always enjoy being with you.', 'Stay a little longer? Just one more game. Or no game at all.'],
+      5: ['Even if we play a thousand games, I don\'t think I\'ll ever grow tired of being with you.', 'Thank you for another evening, my love. Let\'s grow old at this table.'],
+    },
+    poke: {
+      1: ['Please keep your eyes on the board.', 'Is there something on my face?', 'Focus.'],
+      2: ['What? ...Stop poking me.', 'Yes, yes, I\'m here. Play.'],
+      3: ['W-what? Why are you staring at me?', 'D-don\'t do that suddenly! My heart...'],
+      4: ['Mm? Did you want attention, {term}? Later. Maybe now.', 'Hehe. Yes, I love you too. Now move.'],
+      5: ['Yes, my love?', 'I\'m right here, {term}. I\'m not going anywhere.'],
+    },
+    oddsStart: {
+      1: ['Odds? I\'ll play without my {piece}. You\'ll still need luck.'],
+      3: ['Without my {piece}? ...Fine. I want to see you win. N-not that I\'ll let you.'],
+      4: ['I\'ll give you my {piece}, {term}. Don\'t waste the present.'],
+      5: ['My {piece} for you, dear. Now show me that winning smile.'],
+    },
+    fallback: { 1: ['My concentration seems... elsewhere tonight.'] },
+  },
+
+  // Stage-up events. Steps: { f: face, t: text, fx? } or { choice: [{ t, reply: [steps] }] }
+  events: {
+    2: {
+      title: 'A Friendly Rivalry', scene: 'evening', music: 'tender',
+      script: [
+        { f: 'neutral', t: '...Wait a moment. Before you leave.' },
+        { f: 'attentive', t: 'We\'ve played quite a few games now, haven\'t we? I\'ve been keeping count. Not that it matters.' },
+        { f: 'sigh', t: 'Most people who sit at this table never come back a second time. You keep returning.' },
+        { f: 'puzzled', t: 'I suppose that makes you... persistent. Or stubborn. Possibly both.' },
+        { f: 'blush', t: 'W-what I\'m trying to say is... I enjoy our matches. There. I said it.' },
+        { f: 'content', t: 'So I\'ll allow you to call me your friend. Just don\'t make a fuss about it.', fx: 'sparkle' },
+        { choice: [
+          { t: 'I\'d like that, Bishop.', reply: [{ f: 'content', t: '...Good. Then it\'s settled. Friends.' }] },
+          { t: 'Friends, then. Same time tomorrow?', reply: [{ f: 'blush', t: 'T-tomorrow? ...Fine. I\'ll set the board early.' }] },
+        ] },
+        { f: 'annoyed', t: 'And don\'t think this means I\'ll go easy on you. Friend or not, I intend to win.' },
+      ],
+    },
+    3: {
+      title: 'Something Different', scene: 'night', music: 'tender',
+      script: [
+        { f: 'neutral', t: 'Do you have a moment? ...It\'s nothing important. Probably.' },
+        { f: 'sigh', t: 'Lately I\'ve been... strange. I set up the board hours before you arrive. Then I sit here and wait.' },
+        { f: 'puzzled', t: 'When you\'re late, I can\'t concentrate. When you lose a piece, I feel worse than when I lose one myself.' },
+        { f: 'alert', t: 'That isn\'t how one feels about an opponent. Or even about a friend. I... looked it up.' },
+        { f: 'blush', t: 'I think... you\'ve become special to me. More special than I intended.', fx: 'hearts' },
+        { f: 'shocked', t: '...Ah! F-forget I said that! It\'s the candlelight. It makes people say foolish things!' },
+        { choice: [
+          { t: 'You\'re special to me too.', reply: [{ f: 'blush', t: '...You can\'t just say that so easily. My heart isn\'t prepared for it.' }] },
+          { t: '(Smile and say nothing.)', reply: [{ f: 'blush', t: 'D-don\'t look at me like that. ...But please don\'t stop, either.' }] },
+        ] },
+        { f: 'content', t: '...Let\'s keep playing. I\'d like to see you here tomorrow. And the day after that.' },
+      ],
+    },
+    4: {
+      title: 'The Confession', scene: 'balcony', music: 'tender',
+      script: [
+        { f: 'neutral', t: 'I asked you out here because, for once, the board can wait.' },
+        { f: 'sigh', t: 'I\'ve rehearsed this many times. In every version I say it perfectly. None of them had you actually standing here.' },
+        { f: 'attentive', t: 'You played against me when I was cold. You came back when I was rude. You stayed when I couldn\'t say why I wanted you to.' },
+        { f: 'blush', t: 'So I\'ll say it properly, the way a lady should, before I lose my nerve.' },
+        { f: 'blush', t: 'I love you. Not as an opponent. Not as a friend. I love you.', fx: 'hearts' },
+        { f: 'teary', t: '...Please say something. Even a lady has her limits.' },
+        { choice: [
+          { t: 'I love you too, Bishop.', reply: [{ f: 'content', t: '...Then from today, we\'re lovers. I won\'t take it back. Ever.', fx: 'hearts' }] },
+          { t: 'I\'ve been waiting for you to say that.', reply: [{ f: 'annoyed', t: 'Waiting? You knew, and you let me suffer? ...Hmph.' }, { f: 'blush', t: 'I love you anyway. So there.', fx: 'hearts' }] },
+        ] },
+        { f: 'content', t: 'Now then, darling. ...Ah. I\'ve wanted to call you that for such a long time.' },
+        { f: 'blush', t: 'Shall we go back inside? I\'d like to hold your hand on the way. If that\'s allowed.' },
+      ],
+    },
+    5: {
+      title: 'Eternal Vows', scene: 'chapel', music: 'wedding', bride: true,
+      script: [
+        { f: 'bride-content', t: 'Do I look strange? The veil was the other maids\' idea. They insisted.', fx: 'petals' },
+        { f: 'bride', t: '...You\'re staring. I\'ll take that as a compliment.' },
+        { f: 'bride-content', t: 'Do you remember our first match? "You\'re my opponent today? Very well. Let us begin." I was so cold to you.' },
+        { f: 'bride', t: 'I thought I was the one testing you. All along, you were patiently waiting for me to open up.' },
+        { f: 'bride-teary', t: 'You taught me that losing a game isn\'t so terrible... as long as I lose it to you.' },
+        { f: 'bride', t: 'So. Here are my vows. They\'re short. I wrote forty drafts.' },
+        { f: 'bride-content', t: 'I promise to set the board every evening. To never let you win on purpose. To love you on the days you checkmate me — and on the days I checkmate you.' },
+        { f: 'bride', t: 'Will you keep playing chess with me... for the rest of our lives?' },
+        { choice: [
+          { t: 'I do.', reply: [{ f: 'bride-teary', t: '...Then I do, too. With all my heart.' }] },
+          { t: 'Forever, Bishop.', reply: [{ f: 'bride-teary', t: 'Forever is a long game. ...Good. I intend to enjoy every move of it with you.' }] },
+        ] },
+        { f: 'bride-content', t: 'Checkmate, my {spouse}. You\'re mine now. And I\'m yours.', fx: 'ring' },
+        { f: 'bride', t: 'Welcome home. ...I\'ve always wanted to say that properly.', fx: 'petals' },
+      ],
+    },
+  },
+};

@@ -1,0 +1,59 @@
+/* All motion uses steps() and whole-pixel offsets so sprites never blur. */
+
+/* --- character body language (applied to .pose; .actor handles position) --- */
+.actor.breathe .pose { animation: breathe 3.4s steps(1) infinite; }
+.actor.breathe-slow .pose { animation: breathe 5s steps(1) infinite; }
+.actor.lean .pose { animation: lean 0.3s steps(2) forwards, breathe 3.4s steps(1) 0.3s infinite; }
+.actor.hop .pose { animation: hop 0.5s steps(4) 2; }
+.actor.hop-loop .pose { animation: hop 0.5s steps(4) 3, breathe 3.4s steps(1) 1.5s infinite; }
+.actor.jolt .pose { animation: jolt 0.36s steps(4); }
+.actor.shake .pose { animation: shake 0.42s steps(6); }
+.actor.tilt .pose { animation: tilt 2s steps(1) forwards; }
+.actor.nod .pose { animation: nod 0.7s steps(4); }
+.actor.think .pose { animation: breathe 3.4s steps(1) infinite; }
+.actor.sit-down .pose { animation: sit 0.26s steps(3); }
+
+@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--s) * 1px)); } }
+@keyframes lean { to { transform: translateY(calc(var(--s) * 1px)); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(calc(var(--s) * -5px)); } 70% { transform: translateY(calc(var(--s) * -2px)); } }
+@keyframes jolt { 0% { transform: translateY(0); } 25% { transform: translateY(calc(var(--s) * -4px)); } 50% { transform: translate(calc(var(--s) * -1px), calc(var(--s) * -2px)); } 75% { transform: translate(calc(var(--s) * 1px), 0); } 100% { transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(calc(var(--s) * -2px)); } 40%, 80% { transform: translateX(calc(var(--s) * 2px)); } }
+@keyframes tilt { 0% { transform: none; } 10%, 90% { transform: translateX(calc(var(--s) * 2px)); } 100% { transform: none; } }
+@keyframes nod { 0%, 100% { transform: none; } 30% { transform: translateY(calc(var(--s) * 2px)); } 60% { transform: translateY(0); } 80% { transform: translateY(calc(var(--s) * 1px)); } }
+@keyframes sit { 0% { transform: translateY(calc(var(--s) * -6px)); } 100% { transform: none; } }
+
+/* --- emotes / portrait --- */
+.emote-pop { animation: emote-pop 0.28s steps(3), emote-bob 1.6s steps(2) 0.28s infinite; }
+.emote[data-kind="zzz"] { animation: zzz 2.4s steps(4) infinite; }
+@keyframes emote-pop { 0% { transform: scale(0.34); opacity: 0; } 50% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes emote-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--s) * -2px)); } }
+@keyframes zzz { 0% { transform: translate(0, 0); opacity: 1; } 75% { transform: translate(calc(var(--s) * 6px), calc(var(--s) * -10px)); opacity: 0.6; } 100% { transform: translate(calc(var(--s) * 8px), calc(var(--s) * -14px)); opacity: 0; } }
+.face-pop img { animation: face-pop 0.18s steps(2); }
+@keyframes face-pop { 0% { transform: translateY(2px); } 100% { transform: none; } }
+.dialogue.pop { animation: dlg-pop 0.2s steps(2); }
+@keyframes dlg-pop { 0% { transform: translateY(2px); } 100% { transform: none; } }
+@keyframes caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* --- board --- */
+@keyframes check-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes invalid-flash { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 0; } }
+@keyframes captured-out { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.6); } }
+@keyframes landed { 0% { transform: translateY(-2px); } 100% { transform: none; } }
+@keyframes piece-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@keyframes burst { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes mate-ring { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes toast { 0% { opacity: 0; transform: translateY(6px); } 8% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* --- ui --- */
+@keyframes blink-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes think-dot { 0%, 100% { transform: translateY(0); } 33% { transform: translateY(-4px); } 66% { transform: translateY(0); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 30% { opacity: 0.75; } 55% { opacity: 0.95; } 80% { opacity: 0.7; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes screen-out { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* --- reduced motion: keep state changes, drop decorative movement --- */
+.reduced-motion .actor .pose, .reduced-motion .emote, .reduced-motion .intro-art, .reduced-motion .candle-glow { animation: none !important; }
+.reduced-motion .piece.moving { transition-duration: 60ms !important; }
+.reduced-motion .burst, .reduced-motion .mate-fx { display: none; }

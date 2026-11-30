@@ -221,7 +221,7 @@ function newGameDialog() {
   p2.innerHTML = '<div class="field-label" style="margin-top:16px">Handicap — Bishop plays without a piece</div>';
   p2.appendChild(odds);
   const note = document.createElement('p'); note.className = 'set-note';
-  note.textContent = 'She still plays at full strength; only the starting position changes. A win at odds earns a little less affection (knight +16, rook +13, queen +10 instead of +20).';
+  note.textContent = 'She still plays at full strength; only the starting position changes. A win at odds still earns the full +100 affection.';
   p2.appendChild(note);
   body.appendChild(p2);
   UI.modal({

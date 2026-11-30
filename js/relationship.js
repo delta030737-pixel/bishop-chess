@@ -13,8 +13,8 @@ export const MAX_AFFECTION = 1000;
 export const STAGE_MIN = [0, 0, 100, 300, 550, 800]; // index = stage (1..5)
 
 export const REWARD = {
-  win: 20, draw: 10, loss: 5,
-  winAtOdds: { none: 20, n: 16, r: 13, q: 10 }, // a win at odds still counts, a bit less
+  win: 100, draw: 10, loss: 5,
+  winAtOdds: { none: 100, n: 100, r: 100, q: 100 }, // every win is worth +100, with or without odds
   brilliantBonus: 5, comebackBonus: 5,
   longGameBonus: 5, longGameMoves: 40,           // losses/draws: a long, hard fight
   takebackPenalty: 5,                            // wins that used take-backs (still positive)
@@ -175,7 +175,12 @@ export class Relationship {
       if (st.games === 10) this.addMilestone('ten-games');
       if (st.games === 50) this.addMilestone('fifty-games');
     }
-    this.data.affection = Math.min(MAX_AFFECTION, before + reward.total);
+    let after = Math.min(MAX_AFFECTION, before + reward.total);
+    // Never skip a stage: one match can advance at most one stage, so every stage (and its
+    // event) is experienced. Any excess beyond the next stage's range is not carried over.
+    if (stageBefore <= 3 && after >= STAGE_MIN[stageBefore + 2]) after = STAGE_MIN[stageBefore + 2] - 1;
+    reward.total = after - before;
+    this.data.affection = after;
     if (m && m.id) { this.data.rewarded.push(m.id); this.data.rewarded = this.data.rewarded.slice(-60); }
     this.save();
     const stageAfter = this.stage;

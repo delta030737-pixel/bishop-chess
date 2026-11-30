@@ -313,7 +313,7 @@ export function journalModal(rel, strings, { onReplay }) {
           <span>Games<b>${st.games}</b></span><span>Wins<b>${st.wins}</b></span><span>Losses<b>${st.losses}</b></span><span>Draws<b>${st.draws}</b></span>
           <span>Best streak<b>${st.bestWinStreak}</b></span><span>First met<b>${esc(st.firstPlayed || '—')}</b></span>
         </div>
-        <p class="set-note">Wins +20 (at odds: knight +16, rook +13, queen +10) · draws +10 · losses +5 · brilliant or comeback wins +5 each · long games (40+ moves) +5. Games under 10 moves don't count.</p>
+        <p class="set-note">Wins +100 (also at odds) · draws +10 · losses +5 · brilliant or comeback wins +5 each · long games (40+ moves) +5. Games under 10 moves don't count.</p>
       </div>
       <div><div class="set-head">Memories</div><ul class="j-mem">${mem}</ul></div>
     </div>`;

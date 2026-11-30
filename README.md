@@ -87,11 +87,11 @@ Five stages, stored in `localStorage` (`bishop-relationship`) and never reset by
 
 **Affection** (`js/relationship.js`, all values in `REWARD`):
 
-- Win +20 (at odds: knight +16, rook +13, queen +10). Brilliant-move win +5 and comeback win +5 (she was ≥ 3 pawns ahead at some point). Take-backs during a win void the bonuses and cost 5.
+- Win +100 (the same at odds). One match can never advance more than one stage, so every stage and its event is seen; the fewest wins to reach Married is 8. Brilliant-move win +5 and comeback win +5 (she was ≥ 3 pawns ahead at some point). Take-backs during a win void the bonuses and cost 5.
 - Draw +10, loss +5, and +5 for a long game (40+ of your moves).
 - Anti-farming: each match id is rewarded once; losses and draws under 10 moves earn nothing; abandoned and restarted games earn nothing; dev and practice positions earn nothing. Affection never goes down.
 
-**Balancing note.** Bishop is full-strength Stockfish, and very few people can beat it in an even game. A win-driven system would otherwise be locked away, so I added classical **odds games** (New Game → Handicap): she starts without a knight, rook or queen and still plays at full strength. A typical club player can win queen-odds games, so the romance is reachable without grinding. Playing only even games and losing, it takes about 80 long games to reach stage 5.
+**Balancing note.** Wins are worth +100: Friends after 1 win, Someone Special after 3, Lovers after 6, Married after 8. Draws and losses add a little on top. Odds games (New Game → Handicap) make those wins reachable against full-strength Stockfish.
 
 **Stage events.** Crossing a threshold is recorded when the match ends. After the result screen, a visual-novel scene plays: *A Friendly Rivalry* (evening), *Something Different* (night: she realises her feelings), *The Confession* (moonlit balcony: you become lovers), *Eternal Vows* (garden wedding with a veil, a flower crown, falling petals, a ring and wedding music). Each has a player choice, and each is marked seen only when finished, so it plays exactly once (an interrupted one replays before the next match). The **Memory Book** (click her card) records milestones, stats and all five stages, and lets you replay any scene you've reached.
 
